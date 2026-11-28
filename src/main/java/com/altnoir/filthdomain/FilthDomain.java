@@ -5,6 +5,7 @@ import com.altnoir.abysslib.reginth.Reginth;
 import com.altnoir.filthdomain.content.entity.BasiliskEntity;
 import com.altnoir.filthdomain.datagen.FDDataGenerators;
 import com.altnoir.filthdomain.datagen.FDLangGen;
+import com.altnoir.filthdomain.init.FDAttachments;
 import com.altnoir.filthdomain.init.FDBlockEntities;
 import com.altnoir.filthdomain.init.FDBlocks;
 import com.altnoir.filthdomain.init.FDEntityType;
@@ -13,6 +14,7 @@ import com.altnoir.filthdomain.init.FDItems;
 import com.altnoir.filthdomain.init.FDParticles;
 import com.altnoir.filthdomain.init.FDSoundEvents;
 import com.altnoir.filthdomain.network.FlightHarnessInputPayload;
+import com.altnoir.filthdomain.network.SkillWorkbenchPayloads;
 import com.altnoir.filthdomain.worldgen.FilthCaveCarver;
 import com.altnoir.filthdomain.worldgen.UpperTerrainPlacement;
 import com.mojang.logging.LogUtils;
@@ -40,6 +42,7 @@ public class FilthDomain {
     private static final Reginth REGINTH = Reginth.create(MOD_ID);
 
     public FilthDomain(IEventBus modEventBus) {
+        FDAttachments.register(modEventBus);
         FDItems.register(modEventBus);
         FDBlocks.register();
         FDBlockEntities.register(modEventBus);
@@ -54,6 +57,7 @@ public class FilthDomain {
         modEventBus.addListener(FilthDomain::registerEntityAttributes);
         modEventBus.addListener(FilthDomain::registerSpawnPlacements);
         modEventBus.addListener(FlightHarnessInputPayload::register);
+        modEventBus.addListener(SkillWorkbenchPayloads::register);
     }
 
     public static Reginth registrate() {

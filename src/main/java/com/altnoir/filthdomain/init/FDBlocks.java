@@ -2,6 +2,7 @@ package com.altnoir.filthdomain.init;
 
 import com.altnoir.filthdomain.FilthDomain;
 import com.altnoir.filthdomain.content.block.FilthDomainPortalBlock;
+import com.altnoir.filthdomain.content.block.SkillWorkbenchBlock;
 import com.altnoir.abysslib.reginth.Reginth;
 import com.altnoir.abysslib.reginth.util.entry.BlockEntry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -22,6 +23,7 @@ import java.util.List;
  */
 public final class FDBlocks {
     private static final Reginth REGISTRATE = FilthDomain.registrate();
+    private static final float BLASTPROOF_RESISTANCE = 3_600_000.0F;
 
     private FDBlocks() {
     }
@@ -34,11 +36,23 @@ public final class FDBlocks {
             .register();
 
     public static final BlockEntry<Block> HARDENED_POOP_BLOCK = terrainBlock(
-            "hardened_poop_block", "Hardened Poop Block", MapColor.TERRACOTTA_BROWN, SoundType.TUFF, 2.5F);
+            "hardened_poop_block", "Hardened Poop Block", MapColor.TERRACOTTA_BROWN, SoundType.TUFF,
+            45.0F, BLASTPROOF_RESISTANCE);
     public static final BlockEntry<Block> CALCIUM_BLOCK = terrainBlock(
-            "calcium_block", "Calcium Block", MapColor.TERRACOTTA_WHITE, SoundType.CALCITE, 2.0F);
+            "calcium_block", "Calcium Block", MapColor.TERRACOTTA_WHITE, SoundType.CALCITE, 2.0F, 6.0F);
     public static final BlockEntry<Block> FILTHBEDROCK = terrainBlock(
-            "filthbedrock", "Filthbedrock", MapColor.COLOR_GRAY, SoundType.DEEPSLATE, 3.5F);
+            "filthbedrock", "Filthbedrock", MapColor.COLOR_GRAY, SoundType.DEEPSLATE,
+            100.0F, BLASTPROOF_RESISTANCE);
+
+    public static final BlockEntry<SkillWorkbenchBlock> SKILL_WORKBENCH = REGISTRATE
+            .block("skill_workbench", props -> new SkillWorkbenchBlock(props.strength(2.5F).sound(SoundType.WOOD)
+                    .mapColor(MapColor.TERRACOTTA_BROWN)))
+            .blockstate((context, provider) -> provider.simpleBlock(context.get(), provider.models().cubeBottomTop(
+                    context.getName(), FilthDomain.loc("block/skill_workbench_side"),
+                    FilthDomain.loc("block/skill_workbench_bottom"), FilthDomain.loc("block/skill_workbench_top"))))
+            .lang("Filth Pact Workbench")
+            .simpleItem()
+            .register();
 
     public static final BlockEntry<FilthDomainPortalBlock> FILTHDOMAIN_PORTAL = REGISTRATE
             .block("filthdomain_portal", props -> new FilthDomainPortalBlock(props.strength(2.0F)
@@ -61,9 +75,10 @@ public final class FDBlocks {
             .build()
             .register();
 
-    private static BlockEntry<Block> terrainBlock(String id, String name, MapColor color, SoundType sound, float hardness) {
+    private static BlockEntry<Block> terrainBlock(String id, String name, MapColor color, SoundType sound,
+                                                  float hardness, float resistance) {
         return REGISTRATE.block(id, props -> new Block(props.mapColor(color).sound(sound)
-                        .strength(hardness, 6.0F).requiresCorrectToolForDrops()))
+                        .strength(hardness, resistance).requiresCorrectToolForDrops()))
                 .lang(name)
                 .simpleItem()
                 .register();

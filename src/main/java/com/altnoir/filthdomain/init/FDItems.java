@@ -3,14 +3,19 @@ package com.altnoir.filthdomain.init;
 import com.altnoir.filthdomain.FilthDomain;
 import com.altnoir.abysslib.reginth.Reginth;
 import com.altnoir.abysslib.reginth.util.entry.ItemEntry;
+import com.altnoir.filthdomain.content.item.HammerItem;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Tier;
+import net.minecraft.world.item.Tiers;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.DeferredSpawnEggItem;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -33,6 +38,12 @@ public final class FDItems {
     public static final ItemEntry<Item> FILTH_DOMAIN_SHARD = REGISTRATE.item("filth_domain_shard", Item::new)
             .model((context, provider) -> provider.generated(context, provider.mcLoc("item/flint")))
             .register();
+
+    public static final ItemEntry<HammerItem> IRON_HAMMER = hammer("iron_hammer", "Iron Hammer", Tiers.IRON, false);
+    public static final ItemEntry<HammerItem> NETHERITE_HAMMER = hammer(
+            "netherite_hammer", "Netherite Hammer", Tiers.NETHERITE, false);
+    public static final ItemEntry<HammerItem> CALCIUM_HAMMER = hammer(
+            "calcium_hammer", "Calcium-Reinforced Hammer", Tiers.NETHERITE, true);
 
     private static final String MIASMA_HARNESS_ID = "miasma_harness";
     private static final DeferredHolder<ArmorMaterial, ArmorMaterial> MIASMA_HARNESS_MATERIAL =
@@ -59,6 +70,15 @@ public final class FDItems {
             .model((context, provider) -> provider.withExistingParent(context.getName(),
                     provider.mcLoc("item/template_spawn_egg")))
             .register();
+
+    private static ItemEntry<HammerItem> hammer(String id, String name, Tier tier, boolean calciumReinforced) {
+        return REGISTRATE.item(id, properties -> new HammerItem(tier, calciumReinforced, properties))
+                .properties(properties -> tier == Tiers.NETHERITE ? properties.fireResistant() : properties)
+                .lang(name)
+                .model((context, provider) -> provider.handheld(context))
+                .tag(ItemTags.PICKAXES, Tags.Items.MINING_TOOL_TOOLS)
+                .register();
+    }
 
     public static List<Item> getAllItems() {
         return REGISTRATE.getAll(Registries.ITEM).stream()

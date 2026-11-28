@@ -25,6 +25,13 @@ repositories {
     }
     maven { url = "https://mvn.devos.one/snapshots" } // Registrate（AbyssLib POM 传递、编译期可见同款）
     maven { url = "https://api.modrinth.com/maven" } // Simple Bedrock Model
+    maven { url = "https://maven.theillusivec4.top/" } // Curios API
+    maven {
+        url = "https://maven.sighs.cc/repository/maven-public/"
+        content {
+            includeGroup "com.sighs"
+        }
+    }
     mavenCentral()
 }
 
@@ -88,6 +95,9 @@ dependencies {
     // 坐标形如 com.altnoir:abysslib-<MC 版本>:<版本>：artifactId 里的 MC 版本是必须的，
     // 因为 AbyssLib 的 26.1 线用的是同一个 group 和同一个 mod_version，不区分就会互相覆盖。
     implementation("com.altnoir:abysslib-${minecraft_version}:${abysslib_version}")
+    compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
+    runtimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+    implementation "com.sighs:ApricityUI-neoforge-${minecraft_version}:${aui_version}"
     // 咒蛙渲染器（基岩模型 + 动画混合）所需库；运行时由前置 PoopSky 的 jarJar 提供。
     compileOnly("com.github.mcmodderanchor:simplebedrockmodel:${sbm_version}-neoforge-mc1.21.1") {
         version {
@@ -118,7 +128,9 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
             mod_authors            : mod_authors,
             mod_description        : mod_description,
             poopsky_version_range  : poopsky_version_range,
-            abysslib_version_range : abysslib_version_range
+            abysslib_version_range : abysslib_version_range,
+            curios_version_range  : curios_version_range,
+            aui_version_range     : aui_version_range
     ]
     inputs.properties replaceProperties
     expand replaceProperties

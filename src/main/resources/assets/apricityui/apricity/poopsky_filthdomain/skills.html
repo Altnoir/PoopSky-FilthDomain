@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+    <meta name="aui-viewport" content="mode=gui,zoom=1,min-zoom=1,max-zoom=1,user-scalable=false">
+    <link rel="stylesheet" href="/apricityui/theme/ore/ore.css">
+    <link rel="stylesheet" href="skills.css">
+</head>
+<body class="ore-theme">
+    <main class="workbench panel">
+        <header class="topbar">
+            <h1 id="title"></h1>
+            <button id="tab-progress" class="tab"></button>
+            <button id="tab-skills" class="tab active"></button>
+        </header>
+        <section id="skills-page" class="skills-page">
+            <div id="skill-scroll" class="skill-scroll"><div id="skill-list" class="skill-list"></div></div>
+            <section class="detail">
+                <h2 id="skill-name"></h2>
+                <p id="skill-scope" class="scope"></p>
+                <p id="description"></p>
+                <p id="planned-note" class="hidden"></p>
+                <div id="capacity-details" class="capacity-details">
+                    <div class="comparison">
+                        <div class="amount card"><p id="current-label"></p><strong id="current-bubbles"></strong><p id="current-points"></p></div>
+                        <span class="arrow">→</span>
+                        <div class="amount card"><p id="next-label"></p><strong id="next-bubbles"></strong><p id="next-points"></p></div>
+                    </div>
+                    <div class="purchase">
+                        <div class="payment"><p id="cost"></p><p id="purchase-status" class="status"></p></div>
+                        <button id="buy" class="buy button button-primary"></button>
+                    </div>
+                </div>
+            </section>
+        </section>
+        <section id="progress-page" class="hidden">
+            <h2 id="progress-title"></h2>
+            <p id="progress-amount"></p>
+            <p id="progress-rate"></p>
+        </section>
+    </main>
+</body>
+</html>

@@ -1,6 +1,7 @@
 package com.altnoir.filthdomain.datagen.worldgen;
 
 import com.altnoir.filthdomain.FilthDomain;
+import com.altnoir.filthdomain.init.FDDamageTypes;
 import com.altnoir.poopsky.impl.DatapackGen;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
@@ -13,6 +14,7 @@ import java.util.concurrent.CompletableFuture;
 
 public final class FDWorldgen extends DatapackBuiltinEntriesProvider {
     private static final RegistrySetBuilder REGISTRIES = new RegistrySetBuilder()
+            .add(Registries.DAMAGE_TYPE, FDDamageTypes::bootstrap)
             .add(Registries.CONFIGURED_FEATURE, FDFeatures::bootstrapConfigured)
             .add(Registries.PLACED_FEATURE, context -> {
                 FDFeatures.bootstrapPlaced(context);

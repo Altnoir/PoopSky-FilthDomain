@@ -16,6 +16,8 @@ public final class FDTags {
         public static final TagKey<Block> BASE_POOP = create("base_poop");
         // 洞穴雕刻器可替换方块
         public static final TagKey<Block> FILTH_CAVE_REPLACEABLES = create("filth_cave_replaceables");
+        public static final TagKey<Block> NEEDS_CALCIUM_TOOL = create("needs_calcium_tool");
+        public static final TagKey<Block> NEEDS_FILTHBEDROCK_TOOL = create("needs_filthbedrock_tool");
 
         private static TagKey<Block> create(String path) {
             return TagKey.create(Registries.BLOCK,

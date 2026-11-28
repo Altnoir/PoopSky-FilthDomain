@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "poopsky_filthdomain:item/netherite_hammer"
+  }
+}

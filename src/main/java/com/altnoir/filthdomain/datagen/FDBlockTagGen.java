@@ -44,8 +44,14 @@ public final class FDBlockTagGen {
         };
         tag(FDTags.Blocks.BASE_POOP).add(basePoopBlocks);
         tag(FDTags.Blocks.FILTH_CAVE_REPLACEABLES).add(basePoopBlocks);
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
-                FDBlocks.HARDENED_POOP_BLOCK.get(), FDBlocks.CALCIUM_BLOCK.get(), FDBlocks.FILTHBEDROCK.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(FDBlocks.HARDENED_POOP_BLOCK.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(FDBlocks.SKILL_WORKBENCH.get());
+        tag(BlockTags.NEEDS_DIAMOND_TOOL).add(FDBlocks.HARDENED_POOP_BLOCK.get());
+        // The deep tiers opt into their own tool rules so ordinary pickaxe rules cannot grant drops.
+        tag(FDTags.Blocks.NEEDS_CALCIUM_TOOL).add(FDBlocks.CALCIUM_BLOCK.get());
+        tag(FDTags.Blocks.NEEDS_FILTHBEDROCK_TOOL).add(FDBlocks.FILTHBEDROCK.get());
+        tag(BlockTags.WITHER_IMMUNE).add(FDBlocks.HARDENED_POOP_BLOCK.get(), FDBlocks.FILTHBEDROCK.get());
+        tag(BlockTags.DRAGON_IMMUNE).addTag(FDTags.Blocks.NEEDS_FILTHBEDROCK_TOOL);
     }
 
     private static IntrinsicHolderTagsProvider.IntrinsicTagAppender<Block> tag(TagKey<Block> tag) {

@@ -1,0 +1,105 @@
+body.ore-theme {
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(16, 17, 19, 0.62);
+    font-size: 13px;
+    line-height: 1.2;
+}
+
+.workbench {
+    width: 93%;
+    max-width: 920px;
+    height: 89%;
+    max-height: 560px;
+    box-sizing: border-box;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.ore-theme .workbench h1, .ore-theme .workbench h2, .ore-theme .workbench p { margin: 0; }
+
+.topbar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 1px 9px;
+    border-bottom: 2px solid var(--edge);
+}
+
+.ore-theme .topbar h1 { margin-right: 9px; font-size: 22px; }
+.ore-theme .topbar .tab { min-height: 25px; padding: 4px 10px; }
+
+.skills-page {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    padding-top: 10px;
+}
+
+.skill-scroll {
+    flex: 1 1 56%;
+    min-width: 0;
+    min-height: 0;
+    padding-right: 7px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--edge-light) var(--surface-deep);
+}
+
+.skill-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 7px;
+}
+
+.ore-theme .group { min-width: 0; padding: 4px; background-color: var(--surface-deep); }
+.ore-theme .workbench .group h2 { padding: 2px 3px 4px; font-size: 14px; }
+.ore-theme .skill.button { display: block; width: 100%; min-height: 23px; padding: 3px 4px 5px; margin-bottom: 3px; font-size: 12px; line-height: 1.15; text-align: left; white-space: normal; }
+
+.detail {
+    flex: 0 0 42%;
+    min-width: 0;
+    min-height: 0;
+    padding-left: 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-left: 2px solid var(--edge);
+}
+
+.ore-theme .detail h2, .ore-theme .progress-page h2 { font-size: 19px; }
+.scope, .status { color: var(--ink-muted); font-size: 11px; }
+.capacity-details { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+.comparison { display: flex; align-items: center; gap: 5px; }
+.ore-theme .amount { flex: 1 1 0; min-width: 0; text-align: center; padding: 4px 2px; background-color: var(--surface-deep); }
+.amount p { color: var(--ink-muted); font-size: 11px; }
+.amount strong { display: block; font-size: 17px; }
+.arrow { flex: 0 0 auto; color: var(--ink-muted); }
+.purchase { display: grid; grid-template-columns: minmax(0, 1fr) 64px; align-items: center; gap: 6px; margin-top: auto; padding-top: 5px; border-top: 2px solid var(--edge); }
+.payment { min-width: 0; font-size: 11px; }
+.ore-theme .buy { width: 100%; min-height: 25px; padding: 4px 5px 6px; font-size: 13px; }
+.progress-page { padding: 12px 3px; display: flex; flex-direction: column; gap: 8px; }
+.hidden { display: none; }
+
+@media (max-width: 380px) {
+    .workbench { padding: 7px; width: 96%; height: 93%; }
+    .skill-list { grid-template-columns: 1fr; }
+    .detail { flex-basis: 46%; padding-left: 6px; }
+}
+
+@media (max-height: 260px) {
+    .workbench { height: 95%; padding-top: 6px; padding-bottom: 6px; }
+    .topbar { padding-bottom: 4px; }
+    .skills-page { padding-top: 5px; }
+    .detail, .capacity-details { gap: 2px; }
+    .ore-theme .amount { padding: 2px; }
+    .amount strong { font-size: 15px; }
+    .payment, .status { font-size: 10px; }
+}

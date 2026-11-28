@@ -4,6 +4,7 @@ import com.altnoir.filthdomain.FilthDomain;
 import com.altnoir.filthdomain.init.FDBlockEntities;
 import com.altnoir.filthdomain.init.FDEntityType;
 import com.altnoir.filthdomain.init.FDParticles;
+import com.altnoir.filthdomain.network.SkillWorkbenchPayloads;
 import net.minecraft.client.particle.WhiteAshParticle;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.neoforged.api.distmarker.Dist;
@@ -20,6 +21,8 @@ public final class FDClient {
         modEventBus.addListener(FDClient::registerRenderers);
         modEventBus.addListener(FDClient::registerParticles);
         modEventBus.addListener(FDClient::registerReloadListeners);
+        modEventBus.addListener(MiasmaHud::register);
+        SkillWorkbenchPayloads.setClientReceiver(SkillWorkbenchScreen::receive);
     }
 
     private static void registerReloadListeners(RegisterClientReloadListenersEvent event) {

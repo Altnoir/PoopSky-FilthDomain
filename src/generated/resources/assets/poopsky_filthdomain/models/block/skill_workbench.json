@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "poopsky_filthdomain:block/skill_workbench_bottom",
+    "side": "poopsky_filthdomain:block/skill_workbench_side",
+    "top": "poopsky_filthdomain:block/skill_workbench_top"
+  }
+}
